@@ -2,6 +2,9 @@
 
 Demo Payroll is an enterprise-oriented payroll workflow application built as a Bun monorepo with a Next.js web front end.
 
+> [!TIP]
+> **Evaluating this project?** Read the [Engineering Overview](ENGINEERING_OVERVIEW.md) for the payroll calculation model, package architecture, audit and persistence design, verification surface, and guided code tour.
+
 ## Current Product Highlights
 
 - enterprise employee records with structured identity, org, schedule, and statutory inputs
