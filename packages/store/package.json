@@ -1,0 +1,19 @@
+{
+  "name": "@demo-payroll/store",
+  "version": "1.0.0",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "lint": "biome lint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "zustand": "^5.0.0",
+    "immer": "^10.1.1",
+    "@demo-payroll/core": "file:../payroll-core"
+  },
+  "devDependencies": {
+    "vitest": "^2.0.0"
+  }
+}

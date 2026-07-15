@@ -1,0 +1,43 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isWorkspaceMember(workspaceId) {
+      return isSignedIn() &&
+        exists(/databases/$(database)/documents/workspaces/$(workspaceId)/members/$(request.auth.uid));
+    }
+
+    match /stagingWorkspaces/public-demo/payloads/{documentId} {
+      allow read: if documentId in ['appData', 'settings'];
+      allow write: if false;
+    }
+
+    match /users/{uid} {
+      allow read: if isSignedIn() && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    match /workspaces/{workspaceId} {
+      allow read: if isWorkspaceMember(workspaceId);
+      allow write: if false;
+
+      match /members/{uid} {
+        allow read: if isWorkspaceMember(workspaceId) && request.auth.uid == uid;
+        allow write: if false;
+      }
+
+      match /payloads/{documentId} {
+        allow read: if isWorkspaceMember(workspaceId) && documentId in ['appData', 'settings'];
+        allow write: if false;
+      }
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "apphosting": [
+    {
+      "backendId": "gaps-payroll-staging",
+      "rootDir": "apps/web",
+      "ignore": [
+        "node_modules",
+        ".turbo",
+        ".worktrees",
+        ".git",
+        "archive",
+        "docs",
+        "evidence",
+        "firebase-debug.log",
+        "firebase-debug.*.log",
+        "test-results",
+        "**/.next",
+        "**/.turbo",
+        "**/test-results",
+        "**/playwright-report",
+        "**/evidence",
+        "**/tsconfig.tsbuildinfo"
+      ]
+    }
+  ]
+}

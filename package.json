@@ -1,0 +1,29 @@
+{
+  "name": "demo-payroll",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "bun@1.3.10",
+  "scripts": {
+    "bootstrap": "bun install --frozen-lockfile",
+    "dev": "bunx turbo run dev",
+    "build": "bunx turbo run build",
+    "lint": "bunx turbo run lint",
+    "typecheck": "bunx turbo run typecheck",
+    "test": "bunx turbo run test",
+    "test:e2e": "bun run --cwd apps/web test:e2e",
+    "verify": "bun run lint && bun run typecheck && bun run test && bun run build"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "devDependencies": {
+    "@playwright/test": "^1.58.2",
+    "@biomejs/biome": "^2.4.7",
+    "playwright": "^1.58.2",
+    "turbo": "^2.8.17",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.0"
+  },
+  "dependencies": {}
+}

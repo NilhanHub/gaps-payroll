@@ -1,0 +1,27 @@
+runConfig:
+  minInstances: 0
+  maxInstances: 2
+  cpu: 1
+  memoryMiB: 512
+
+env:
+  - variable: NEXT_PUBLIC_PAYROLL_RUNTIME_MODE
+    value: firebase-auth
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: NEXT_PUBLIC_PAYROLL_APP_ORIGIN
+    value: https://payroll.globalapps.world
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: NEXT_PUBLIC_FIREBASE_WEBAPP_CONFIG
+    value: '{"apiKey":"replace-with-firebase-web-api-key","authDomain":"payroll.globalapps.world","projectId":"gaps-payroll","storageBucket":"gaps-payroll.firebasestorage.app","messagingSenderId":"000000000000","appId":"1:000000000000:web:0000000000000000","measurementId":"G-XXXXXXXXXX"}'
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: NEXT_PUBLIC_FIREBASE_STAGING_WORKSPACE_ID
+    value: public-demo
+    availability:
+      - BUILD
+      - RUNTIME
